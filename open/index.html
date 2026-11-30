@@ -26,7 +26,7 @@
     <a id="store" class="btn hide" href="#">Get Breaker Atlas on the App Store</a>
     <p id="beta" class="hide">Breaker Atlas is currently in private testing and is not on the App Store yet.</p>
     <a id="retry" class="btn alt" href="#">Try opening the project again</a>
-    <p>The project's data lives on the phone that created it, so you will also need a backup file from its owner.</p>
+    <p>After installing, scan the code again: if its owner shared the project file, the app will offer to import it. Otherwise ask them for a backup file.</p>
   </div>
 </main>
 <script>
@@ -34,7 +34,8 @@
   var APP_STORE_URL = "";
   var params = new URLSearchParams(location.search);
   var id = params.get("p") || "";
-  var deep = "electrician://project/" + encodeURIComponent(id);
+  var file = params.get("f") || "";
+  var deep = "electrician://project/" + encodeURIComponent(id) + (file ? "?f=" + encodeURIComponent(file) : "");
   document.getElementById("retry").href = deep;
   if (APP_STORE_URL) { var s = document.getElementById("store"); s.href = APP_STORE_URL; s.classList.remove("hide"); }
   else document.getElementById("beta").classList.remove("hide");
