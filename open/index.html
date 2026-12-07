@@ -35,7 +35,9 @@
   var params = new URLSearchParams(location.search);
   var id = params.get("p") || "";
   var file = params.get("f") || "";
-  var deep = "electrician://project/" + encodeURIComponent(id) + (file ? "?f=" + encodeURIComponent(file) : "");
+  var path = "://project/" + encodeURIComponent(id) + (file ? "?f=" + encodeURIComponent(file) : "");
+  var deep = "breakeratlas" + path;
+  var legacy = "electrician" + path; // builds made before the rename only know this scheme
   document.getElementById("retry").href = deep;
   if (APP_STORE_URL) { var s = document.getElementById("store"); s.href = APP_STORE_URL; s.classList.remove("hide"); }
   else document.getElementById("beta").classList.remove("hide");
@@ -49,12 +51,14 @@
     document.getElementById("fallback").classList.remove("hide");
   } else {
     location.href = deep;
-    // If the browser is still showing this page shortly after, the app is not installed.
+    // Still here a moment later: try the older link, which earlier test builds use.
+    setTimeout(function () { if (!left) location.href = legacy; }, 900);
+    // If the browser is still showing this page after that, the app is not installed.
     setTimeout(function () {
       if (left) return;
       document.getElementById("status").textContent = "Could not open Breaker Atlas.";
       document.getElementById("fallback").classList.remove("hide");
-    }, 1800);
+    }, 2700);
   }
 </script>
 </body>
