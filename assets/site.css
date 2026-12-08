@@ -98,3 +98,8 @@ footer.site a:hover { color: #fff; }
 .opencard a.btn { display: flex; justify-content: center; margin-top: 16px; }
 .opencard a.btn.alt { background: transparent; color: var(--blue); border: 1.5px solid var(--blue); font-weight: 600; }
 .hide { display: none !important; }
+.opencard .help { text-align: left; margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
+.opencard .help h2 { font-size: 16px; margin: 0 0 6px; }
+.opencard .help ul { padding-left: 18px; margin: 0 0 8px; color: var(--muted); font-size: 14px; }
+.opencard .help li { margin: 6px 0; }
+.opencard .small { font-size: 13px; }
