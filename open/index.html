@@ -33,15 +33,22 @@
 </div></header>
 <main class="openpage"><div class="opencard">
   <img class="logo" src="../assets/icon-512.png" alt="" width="72" height="72">
-  <h1>Breaker Atlas</h1>
-  <p id="status">Opening the project…</p>
-  <div id="fallback" class="hide">
-    <p>If the app did not open, you may not have Breaker Atlas yet.</p>
-    <a id="store" class="btn" href="https://apps.apple.com/app/id6841040777">Get Breaker Atlas on the App Store</a>
-    <a id="retry" class="btn alt" href="#">Try opening the project again</a>
-    <p>After installing, scan the code again: if its owner shared the project file, the app will offer to import it. Otherwise ask them for a backup file.</p>
-    <p style="font-size:14px">Android version: coming soon.</p>
+  <h1 id="title">Opening in Breaker Atlas…</h1>
+  <p id="status">If the app is installed it opens in a moment.</p>
+
+  <a id="open" class="btn" href="#">Open in Breaker Atlas</a>
+
+  <div id="help" class="help hide">
+    <h2>Nothing happened?</h2>
+    <ul>
+      <li><strong>You do not have the app yet.</strong> <a href="https://apps.apple.com/app/id6841040777">Get Breaker Atlas on the App Store</a>, then scan the code again or tap the button above.</li>
+      <li><strong>The app opened and says the project is not on this phone.</strong> That is expected the first time. If the owner shared the project file, tap <em>Download and import</em>; otherwise ask the owner for the project file and use <em>Import from a file</em>.</li>
+      <li><strong>The download fails.</strong> The file must be shared with &ldquo;Anyone with the link&rdquo;. Ask the owner to change that in Google Drive.</li>
+    </ul>
+    <a class="btn alt" href="https://apps.apple.com/app/id6841040777">Get the app (iPhone)</a>
+    <p class="small">Android: coming soon.</p>
   </div>
+  <p id="nofile" class="small hide">This code does not include a project file. The project only opens on phones that already have its data.</p>
 </div></main>
 <script>
   var params = new URLSearchParams(location.search);
@@ -50,24 +57,37 @@
   var path = "://project/" + encodeURIComponent(id) + (file ? "?f=" + encodeURIComponent(file) : "");
   var deep = "breakeratlas" + path;
   var legacy = "electrician" + path; // builds made before the rename only know this scheme
-  document.getElementById("retry").href = deep;
+  var $ = function (i) { return document.getElementById(i); };
+  $("open").href = deep;
 
   var left = false;
-  document.addEventListener("visibilitychange", function () { if (document.hidden) left = true; });
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) { left = true; return; }
+    // Back from the app: say so, instead of looking stuck on "Opening".
+    if (left) {
+      $("title").textContent = "Opened in Breaker Atlas";
+      $("status").textContent = "Nothing on your screen? Tap the button to open it again.";
+      $("help").classList.remove("hide");
+    }
+  });
   window.addEventListener("pagehide", function () { left = true; });
 
   if (!id) {
-    document.getElementById("status").textContent = "This link is missing a project code.";
-    document.getElementById("fallback").classList.remove("hide");
+    $("title").textContent = "This link is incomplete";
+    $("status").textContent = "It is missing a project code. Scan the label again.";
+    $("open").classList.add("hide");
+    $("help").classList.remove("hide");
   } else {
+    if (!file) $("nofile").classList.remove("hide");
     location.href = deep;
     // Still here a moment later: try the older link, which earlier test builds use.
     setTimeout(function () { if (!left) location.href = legacy; }, 900);
-    // If the browser is still showing this page after that, the app is not installed.
+    // If the browser is still showing this page after that, the app is probably not installed.
     setTimeout(function () {
       if (left) return;
-      document.getElementById("status").textContent = "Could not open Breaker Atlas.";
-      document.getElementById("fallback").classList.remove("hide");
+      $("title").textContent = "Breaker Atlas did not open";
+      $("status").textContent = "You may not have the app yet, or your phone asked first and you said no.";
+      $("help").classList.remove("hide");
     }, 2700);
   }
 </script>
