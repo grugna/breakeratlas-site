@@ -4,34 +4,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Open in Breaker Atlas</title>
-<style>
-  :root { color-scheme: light dark; --bg:#f6f7f9; --card:#fff; --text:#111827; --muted:#6b7280; --accent:#2563eb; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#0b0f17; --card:#151b27; --text:#f3f4f6; --muted:#9ca3af; --accent:#60a5fa; } }
-  body { margin:0; font:16px/1.5 -apple-system, system-ui, sans-serif; background:var(--bg); color:var(--text); display:grid; place-items:center; min-height:100vh; padding:16px; box-sizing:border-box; }
-  main { background:var(--card); border-radius:16px; padding:24px; max-width:420px; width:100%; text-align:center; }
-  h1 { font-size:22px; margin:0 0 8px; }
-  p { color:var(--muted); margin:8px 0; }
-  a.btn { display:block; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; padding:13px; border-radius:12px; margin-top:16px; }
-  a.btn.alt { background:transparent; color:var(--accent); border:1px solid var(--accent); }
-  .hide { display:none !important; }
-</style>
+<meta name="description" content="Open this project in the Breaker Atlas app, or get the app.">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-itunes-app" content="app-id=6841040777">
+<link rel="canonical" href="https://breakeratlas.com/open/">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Breaker Atlas">
+<meta property="og:title" content="Open in Breaker Atlas">
+<meta property="og:description" content="Open this project in the Breaker Atlas app, or get the app.">
+<meta property="og:url" content="https://breakeratlas.com/open/">
+<meta property="og:image" content="https://breakeratlas.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/site.css">
+<meta name="robots" content="noindex">
 </head>
 <body>
-<main>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../"><img src="../assets/icon-512.png" alt="" width="34" height="34">Breaker Atlas</a>
+  <nav class="site">
+    <a class="opt" href="../#features">Features</a>
+    <a class="opt" href="../#how">How it works</a>
+    <a class="opt" href="../#faq">FAQ</a>
+    <a href="../privacy.html">Privacy</a>
+    <a href="../terms.html">Terms</a>
+  </nav>
+</div></header>
+<main class="openpage"><div class="opencard">
+  <img class="logo" src="../assets/icon-512.png" alt="" width="72" height="72">
   <h1>Breaker Atlas</h1>
   <p id="status">Opening the project…</p>
   <div id="fallback" class="hide">
     <p>If the app did not open, you may not have Breaker Atlas yet.</p>
-    <!-- Set to the public App Store link once the app is released, for example https://apps.apple.com/app/id6841040777 -->
-    <a id="store" class="btn hide" href="#">Get Breaker Atlas on the App Store</a>
-    <p id="beta" class="hide">Breaker Atlas is currently in private testing and is not on the App Store yet.</p>
+    <a id="store" class="btn" href="https://apps.apple.com/app/id6841040777">Get Breaker Atlas on the App Store</a>
     <a id="retry" class="btn alt" href="#">Try opening the project again</a>
     <p>After installing, scan the code again: if its owner shared the project file, the app will offer to import it. Otherwise ask them for a backup file.</p>
+    <p style="font-size:14px">Android version: coming soon.</p>
   </div>
-</main>
+</div></main>
 <script>
-  // Fill in when the app is live. While empty, the page shows the "private testing" notice instead.
-  var APP_STORE_URL = "";
   var params = new URLSearchParams(location.search);
   var id = params.get("p") || "";
   var file = params.get("f") || "";
@@ -39,8 +51,6 @@
   var deep = "breakeratlas" + path;
   var legacy = "electrician" + path; // builds made before the rename only know this scheme
   document.getElementById("retry").href = deep;
-  if (APP_STORE_URL) { var s = document.getElementById("store"); s.href = APP_STORE_URL; s.classList.remove("hide"); }
-  else document.getElementById("beta").classList.remove("hide");
 
   var left = false;
   document.addEventListener("visibilitychange", function () { if (document.hidden) left = true; });
@@ -61,5 +71,10 @@
     }, 2700);
   }
 </script>
-</body>
-</html>
+<footer class="site"><div class="wrap">
+  <div><strong style="color:#fff">Breaker Atlas</strong><br>Your electrical panel and floorplan, mapped.</div>
+  <div>
+    <a href="../privacy.html">Privacy Policy</a><a href="../terms.html">Terms of Use</a><a href="https://github.com/grugna/breakeratlas-site/issues">Support</a>
+  </div>
+</div></footer>
+</body></html>
